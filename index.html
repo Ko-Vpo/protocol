@@ -1079,6 +1079,84 @@
         @keyframes merryStar { from{transform:scale(.88) rotate(-8deg);filter:brightness(.8)} to{transform:scale(1.16) rotate(8deg);filter:brightness(1.6)} }
         @media(prefers-reduced-motion:reduce){#merryEggOverlay *,#merryEggOverlay{animation:none!important;transition-duration:.01ms!important}}
 
+
+        /* Cinematic Merry reveal: aurora, layered snowfall, a radiant tree and festive light choreography. */
+        #merryEggOverlay { background:#020906; isolation:isolate; }
+        .merry-blackout { background:radial-gradient(ellipse at 50% 52%,#123b2a 0%,#06150e 43%,#010302 82%); }
+        .merry-aurora { position:absolute; inset:-30% -15% 30%; opacity:0; filter:blur(24px); background:conic-gradient(from 205deg at 50% 75%,transparent 0deg,rgba(16,185,129,.2) 34deg,rgba(45,212,191,.22) 70deg,transparent 112deg,rgba(99,102,241,.18) 160deg,transparent 205deg); transform:rotate(-8deg); }
+        .merry-on .merry-aurora { opacity:1; animation:merryAuroraDrift 8s ease-in-out infinite alternate; }
+        .merry-light-string { top:5%; border:0; height:75px; display:flex; align-items:center; justify-content:center; background:radial-gradient(ellipse at 50% 0%,rgba(250,204,21,.15),transparent 72%); }
+        .merry-light-string::before { content:""; position:absolute; left:-2%; right:-2%; top:0; height:42px; border-bottom:3px solid #8b5a23; border-radius:0 0 50% 50%; }
+        .merry-on .merry-light-string { animation:merryLights .72s ease-in-out infinite alternate,merryStringDrop 1s cubic-bezier(.2,.8,.2,1) both; }
+        .merry-tree-wrap { width:min(390px,78vw); height:min(520px,82vh); z-index:2; }
+        .merry-tree-halo { position:absolute; width:115%; aspect-ratio:1; border-radius:50%; top:4%; left:-7.5%; background:radial-gradient(circle,rgba(250,204,21,.15),rgba(34,197,94,.09) 42%,transparent 70%); filter:blur(8px); animation:merryHaloPulse 2.8s ease-in-out infinite; }
+        .merry-star { font-size:clamp(64px,9vw,88px); margin-bottom:-12px; animation:merryStar 1s ease-in-out infinite alternate,merryStarSpin 12s linear infinite; }
+        .merry-tree { border-left:clamp(112px,16vw,132px) solid transparent; border-right:clamp(112px,16vw,132px) solid transparent; border-bottom:clamp(235px,33vh,270px) solid #087044; filter:drop-shadow(0 0 25px rgba(34,197,94,.55)); }
+        .merry-tree::before,.merry-tree::after { content:""; position:absolute; left:-85px; width:170px; height:8px; border-radius:50%; border-top:5px solid #facc15; filter:drop-shadow(0 0 8px #facc15); transform:rotate(-24deg); }
+        .merry-tree::before { top:105px; } .merry-tree::after { top:165px; transform:rotate(22deg); border-color:#fef3c7; }
+        .merry-tree i { width:14px; height:14px; animation:merryOrnament 1.7s ease-in-out infinite alternate; }
+        .merry-tree i:nth-child(1) { left:-67px; top:115px; }
+        .merry-tree i:nth-child(2) { left:28px; top:157px; animation-delay:-.6s; }
+        .merry-tree i:nth-child(3) { left:-10px; top:70px; animation-delay:-1s; }
+        .merry-tree b { box-shadow:0 0 10px #facc15,0 0 22px #facc15,0 0 35px #facc15; }
+        .merry-trunk { width:42px; height:50px; box-shadow:0 0 20px rgba(180,83,9,.45); }
+        .merry-gifts { font-size:clamp(27px,4vw,38px); margin-top:7px; animation:merryGiftFloat 2s ease-in-out infinite; }
+        .merry-caption { font-size:clamp(15px,2.5vw,22px); letter-spacing:.34em; animation:merryCaptionGlow 2s ease-in-out infinite alternate; }
+        .merry-subcaption { margin-top:7px; color:#bbf7d0; font:700 9px/1.4 Inter,sans-serif; letter-spacing:.2em; text-align:center; opacity:.82; }
+        .merry-snowfield { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+        .merry-snowfield i { position:absolute; top:-10%; left:calc(var(--flake,1) * 8%); width:5px; height:5px; border-radius:50%; background:#fff; box-shadow:0 0 12px #bae6fd; opacity:.8; animation:merryFlakeFall var(--fall,7s) linear infinite; }
+        .merry-snowfield i:nth-child(1){--flake:1;--fall:6s}.merry-snowfield i:nth-child(2){--flake:2;--fall:9s;animation-delay:-4s}.merry-snowfield i:nth-child(3){--flake:3;--fall:7s;animation-delay:-2s}.merry-snowfield i:nth-child(4){--flake:4;--fall:11s;animation-delay:-7s}.merry-snowfield i:nth-child(5){--flake:5;--fall:8s;animation-delay:-3s}.merry-snowfield i:nth-child(6){--flake:6;--fall:6.5s;animation-delay:-1s}.merry-snowfield i:nth-child(7){--flake:7;--fall:10s;animation-delay:-6s}.merry-snowfield i:nth-child(8){--flake:8;--fall:7.5s;animation-delay:-5s}.merry-snowfield i:nth-child(9){--flake:9;--fall:9.5s;animation-delay:-2.5s}.merry-snowfield i:nth-child(10){--flake:10;--fall:8.5s;animation-delay:-6.5s}.merry-snowfield i:nth-child(11){--flake:11;--fall:12s;animation-delay:-8s}.merry-snowfield i:nth-child(12){--flake:12;--fall:7s;animation-delay:-3.5s}
+        .merry-side-glow { position:absolute; top:20%; bottom:12%; width:18%; opacity:0; filter:blur(30px); background:linear-gradient(180deg,transparent,rgba(34,197,94,.22),rgba(250,204,21,.16),transparent); }
+        .merry-side-glow.left { left:0; }.merry-side-glow.right { right:0; transform:scaleX(-1); }
+        .merry-on .merry-side-glow { opacity:1; animation:merrySideGlow 3s ease-in-out infinite alternate; }
+        .merry-bottom-sparkles { position:absolute; bottom:6%; width:100%; text-align:center; color:#fde68a; font-size:clamp(18px,3vw,30px); letter-spacing:.4em; text-shadow:0 0 15px #fbbf24; animation:merrySparkleLine 2s ease-in-out infinite alternate; }
+        @keyframes merryAuroraDrift { from{transform:translateX(-4%) rotate(-8deg) scale(1)} to{transform:translateX(5%) rotate(7deg) scale(1.12)} }
+        @keyframes merryStringDrop { from{transform:translateY(-70px);opacity:0} to{transform:translateY(0);opacity:1} }
+        @keyframes merryHaloPulse { 0%,100%{transform:scale(.9);opacity:.55} 50%{transform:scale(1.12);opacity:1} }
+        @keyframes merryStarSpin { to{rotate:360deg} }
+        @keyframes merryOrnament { from{filter:brightness(.8);box-shadow:0 0 7px currentColor} to{filter:brightness(1.8);box-shadow:0 0 17px currentColor} }
+        @keyframes merryGiftFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+        @keyframes merryCaptionGlow { from{text-shadow:0 0 8px #f59e0b} to{text-shadow:0 0 12px #fff,0 0 28px #facc15} }
+        @keyframes merryFlakeFall { to{transform:translate3d(45px,115vh,0) rotate(300deg)} }
+        @keyframes merrySideGlow { from{filter:blur(34px);opacity:.55} to{filter:blur(22px);opacity:1} }
+        @keyframes merrySparkleLine { from{opacity:.45;transform:translateY(0)} to{opacity:1;transform:translateY(-5px)} }
+
+        /* Deluxe Merry reveal: layered winter village, richer tree, ornaments and snowfall. */
+        #merryEggOverlay { background:radial-gradient(ellipse at 50% 70%,#163b2a 0%,#07140f 48%,#010403 100%); }
+        .merry-blackout { animation:merryNightBloom 2.1s ease-out both; }
+        .merry-moon { position:absolute; width:clamp(54px,8vw,94px); aspect-ratio:1; border-radius:50%; top:17%; right:17%; background:radial-gradient(circle at 35% 32%,#fffde8,#f5df9b 52%,#c28c4b 100%); box-shadow:0 0 28px rgba(255,235,174,.45),0 0 90px rgba(255,214,130,.2); opacity:0; }
+        .merry-on .merry-moon { animation:merryMoonRise 1.5s .35s ease-out forwards; }
+        .merry-village { position:absolute; left:0;right:0;bottom:0;height:25%; opacity:0; background:linear-gradient(180deg,transparent,#07140f 22%); }
+        .merry-village i { position:absolute;bottom:0;width:clamp(42px,7vw,90px);height:var(--house-h,75px);background:linear-gradient(135deg,#162d27,#07120f);border:1px solid rgba(235,205,145,.22);clip-path:polygon(0 28%,50% 0,100% 28%,100% 100%,0 100%); }
+        .merry-village i::after { content:"";position:absolute;left:38%;top:45%;width:22%;height:28%;background:#f6bd55;box-shadow:0 0 14px #f59e0b; }
+        .merry-village i:nth-child(1){left:2%;--house-h:70px}.merry-village i:nth-child(2){left:14%;--house-h:105px}.merry-village i:nth-child(3){left:28%;--house-h:58px}.merry-village i:nth-child(4){right:2%;--house-h:76px}.merry-village i:nth-child(5){right:15%;--house-h:112px}.merry-village i:nth-child(6){right:29%;--house-h:62px}.merry-village i:nth-child(7){left:48%;--house-h:48px}
+        .merry-on .merry-village { animation:merryVillageReveal 1.4s 1s ease-out forwards; }
+        .merry-light-string { z-index:4; }
+        .merry-light-string span { display:block; animation:merryBulbSequence 2.4s 1.1s ease-in-out infinite alternate; }
+        .merry-tree-wrap { filter:drop-shadow(0 18px 28px rgba(0,0,0,.35)); }
+        .merry-tree-rays { position:absolute; z-index:-1; top:7%;left:50%;width:155%;aspect-ratio:1;transform:translateX(-50%);background:repeating-conic-gradient(from 0deg,rgba(255,226,140,.12) 0deg 2deg,transparent 2deg 15deg);mask-image:radial-gradient(circle,black 0 18%,transparent 68%);opacity:0; }
+        .merry-on .merry-tree-rays { animation:merryRayReveal 1.8s 1.1s ease-out forwards,merryRayTurn 45s linear infinite; }
+        .merry-tree { border-bottom-color:#087044; }
+        .merry-tree::before { border-top-width:6px; }
+        .merry-tree::after { border-top-width:5px; }
+        .merry-tree i { width:clamp(10px,1.25vw,17px);height:clamp(10px,1.25vw,17px);border:2px solid rgba(255,255,255,.45);box-shadow:0 0 9px currentColor,0 0 20px currentColor; }
+        .merry-tree i:nth-child(1){left:-91px;top:132px;background:#ef4444;color:#fb7185}.merry-tree i:nth-child(2){left:45px;top:174px;background:#60a5fa;color:#60a5fa}.merry-tree i:nth-child(3){left:-15px;top:70px;background:#fde047;color:#fde047}.merry-tree i:nth-child(4){left:-43px;top:195px;background:#f9a8d4;color:#f9a8d4}.merry-tree i:nth-child(5){left:4px;top:128px;background:#fff;color:#fff}.merry-tree i:nth-child(6){left:-72px;top:82px;background:#fb923c;color:#fb923c}.merry-tree i:nth-child(7){left:70px;top:220px;background:#a5f3fc;color:#a5f3fc}
+        .merry-garland { position:absolute;top:37%;left:50%;width:53%;height:23%;transform:translateX(-50%) rotate(-8deg);border-bottom:4px solid #facc15;border-radius:0 0 50% 50%;filter:drop-shadow(0 0 7px #facc15);pointer-events:none; }
+        .merry-gifts { display:flex;align-items:end;justify-content:center;gap:8px; }
+        .merry-gifts span { display:inline-block;filter:drop-shadow(0 5px 5px rgba(0,0,0,.45));animation:merryGiftFloat 2.2s ease-in-out infinite; }
+        .merry-gifts span:nth-child(2){animation-delay:-.6s}.merry-gifts span:nth-child(3){animation-delay:-1.1s}.merry-gifts span:nth-child(4){font-size:.8em;animation-delay:-1.5s}
+        .merry-snowfield i { left:calc(var(--flake,1) * 1%);width:var(--size,4px);height:var(--size,4px);animation-duration:var(--fall,8s);animation-delay:var(--delay,0s); }
+        .merry-snow-glitter { position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 24%,#fff 55%,transparent 70%),radial-gradient(2px 2px at 79% 35%,#fff4c4 55%,transparent 70%),radial-gradient(1px 1px at 63% 82%,#fff 55%,transparent 70%),radial-gradient(2px 2px at 29% 67%,#fff4c4 55%,transparent 70%);background-size:240px 190px;opacity:0; }
+        .merry-on .merry-snow-glitter { animation:merryGlitter 2.2s 1.4s ease-in-out infinite alternate; }
+        @keyframes merryNightBloom { from{filter:brightness(.08)} to{filter:brightness(1)} }
+        @keyframes merryMoonRise { from{opacity:0;transform:translateY(25px) scale(.65)} to{opacity:.9;transform:translateY(0) scale(1)} }
+        @keyframes merryVillageReveal { from{opacity:0;transform:translateY(22px)} to{opacity:.95;transform:translateY(0)} }
+        @keyframes merryBulbSequence { 0%,100%{filter:brightness(.75)} 50%{filter:brightness(1.9);text-shadow:0 0 12px #fff,0 0 32px #facc15} }
+        @keyframes merryRayReveal { to{opacity:.65} }
+        @keyframes merryRayTurn { to{rotate:360deg} }
+        @keyframes merryGlitter { from{opacity:.15} to{opacity:.7} }
+        @media(prefers-reduced-motion:reduce){.merry-moon,.merry-village,.merry-tree-rays,.merry-snow-glitter{animation:none!important;opacity:.8!important}}
+
         /* Hidden Merry sequence: a festive, animated main-menu makeover. */
         #modalStart.christmas-mode {
             background-color: #07140f !important;
@@ -8589,6 +8667,33 @@
                 }
                 ctx.globalAlpha=1; ctx.shadowBlur=0;
 
+                // Deep-space panorama: nebula clouds, a distant ringed planet and gravitational light columns.
+                ctx.save();
+                for (let cloud = 0; cloud < 7; cloud++) {
+                    const cx = (cloud * 211 + 90) % GAME_WIDTH;
+                    const cy = 92 + (cloud % 4) * 54 + Math.sin(mapAnimTick * .12 + cloud) * 9;
+                    const radius = 95 + (cloud % 3) * 28;
+                    const haze = ctx.createRadialGradient(cx,cy,4,cx,cy,radius);
+                    haze.addColorStop(0, `rgba(${diskRGB},${.075 + .025*Math.sin(mapAnimTick+cloud)})`);
+                    haze.addColorStop(1, 'rgba(0,0,0,0)');
+                    ctx.fillStyle = haze; ctx.fillRect(cx-radius,cy-radius,radius*2,radius*2);
+                }
+                // Small eclipsed planet with a fine atmospheric rim.
+                const planetX = GAME_WIDTH * .16 + Math.sin(mapAnimTick*.08)*12, planetY = 176;
+                const planet = ctx.createRadialGradient(planetX-13,planetY-15,3,planetX,planetY,38);
+                planet.addColorStop(0,'#44364f'); planet.addColorStop(.72,'#171323'); planet.addColorStop(1,'#030208');
+                ctx.fillStyle=planet; ctx.beginPath(); ctx.arc(planetX,planetY,38,0,Math.PI*2); ctx.fill();
+                ctx.strokeStyle=`rgba(${diskRGB},.42)`; ctx.lineWidth=2; ctx.shadowColor=accent; ctx.shadowBlur=12;
+                ctx.beginPath(); ctx.ellipse(planetX,planetY+3,57,13,-.16,Math.PI*.08,Math.PI*.94); ctx.stroke(); ctx.shadowBlur=0;
+                // Fine gravitational lensing arcs bend around the unseen center.
+                ctx.globalCompositeOperation='screen';
+                for(let arc=0;arc<4;arc++){
+                    const r=185+arc*23, a=mapAnimTick*.035+arc*.7;
+                    ctx.globalAlpha=.12+arc*.035; ctx.strokeStyle=arc%2?'#c4b5fd':accent; ctx.lineWidth=1.4;
+                    ctx.beginPath(); ctx.ellipse(NET_X,218,r,r*.43,a,Math.PI*.08,Math.PI*.88); ctx.stroke();
+                }
+                ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over'; ctx.restore();
+
                 const holeX=NET_X, holeY=218+Math.sin(mapAnimTick*.22)*7;
                 const halo=ctx.createRadialGradient(holeX,holeY,24,holeX,holeY,280);
                 halo.addColorStop(0,`rgba(${diskRGB},${.19+.08*Math.sin(mapAnimTick)})`);
@@ -8632,6 +8737,22 @@
                 }
                 ctx.globalAlpha=1; ctx.shadowBlur=0;
 
+                // Bright photon arcs and tiny orbiting debris make the singularity feel three-dimensional.
+                ctx.save(); ctx.translate(holeX,holeY); ctx.globalCompositeOperation='screen';
+                for(let arc=0;arc<3;arc++){
+                    ctx.save(); ctx.rotate(-.16+arc*.16+Math.sin(mapAnimTick*.12+arc)*.025);
+                    ctx.strokeStyle=arc===1?'rgba(255,245,225,.72)':`rgba(${diskRGB},${.48-arc*.08})`;
+                    ctx.lineWidth=arc===1?3:2; ctx.shadowColor=accent; ctx.shadowBlur=arc===1?18:9;
+                    ctx.beginPath(); ctx.ellipse(0,0,118+arc*18,27+arc*6,mapAnimTick*.045+arc*.4,Math.PI*(.08+arc*.08),Math.PI*(.91+arc*.02)); ctx.stroke(); ctx.restore();
+                }
+                for(let debris=0;debris<20;debris++){
+                    const a=mapAnimTick*(.22+(debris%5)*.025)+debris*2.4;
+                    const r=155+(debris%7)*15; const x=Math.cos(a)*r, y=Math.sin(a)*r*.34;
+                    ctx.globalAlpha=.25+.65*Math.abs(Math.sin(mapAnimTick*1.7+debris)); ctx.fillStyle=debris%4?'#ffd4a3':'#fff';
+                    ctx.beginPath(); ctx.ellipse(x,y,1.2+(debris%3),.8, a,0,Math.PI*2); ctx.fill();
+                }
+                ctx.restore(); ctx.globalAlpha=1; ctx.shadowBlur=0;
+
                 // Matching obsidian court with molten seams that inherit the current orange/purple phase.
                 const floor=ctx.createLinearGradient(0,COURT_FLOOR_Y,0,GAME_HEIGHT);
                 floor.addColorStop(0,'#24101a'); floor.addColorStop(.45,'#100b18'); floor.addColorStop(1,'#05040b');
@@ -8648,6 +8769,22 @@
                 ctx.beginPath(); ctx.ellipse(NET_X,COURT_FLOOR_Y+55,62,22,mapAnimTick*.08,0,Math.PI*2); ctx.stroke();
                 ctx.strokeStyle='rgba(255,230,210,.42)'; ctx.lineWidth=1;
                 ctx.beginPath(); ctx.moveTo(NET_X,COURT_FLOOR_Y); ctx.lineTo(NET_X,GAME_HEIGHT); ctx.stroke();
+                // Etched perimeter runes, corner reactor pylons and a pulsing singularity seal.
+                ctx.save(); ctx.globalAlpha=.72; ctx.strokeStyle=`rgba(${diskRGB},.62)`; ctx.lineWidth=2;
+                for(let side=0;side<2;side++){
+                    const sx=side===0?52:GAME_WIDTH-52;
+                    for(let mark=0;mark<5;mark++){
+                        const yy=COURT_FLOOR_Y+14+mark*19;
+                        ctx.beginPath(); ctx.moveTo(sx-5,yy); ctx.lineTo(sx+5,yy+5); ctx.lineTo(sx-5,yy+10); ctx.stroke();
+                    }
+                    const pulse=.45+.35*Math.sin(mapAnimTick*2+side*2);
+                    ctx.globalAlpha=pulse; ctx.fillStyle=accent; ctx.shadowColor=accent; ctx.shadowBlur=18;
+                    ctx.fillRect(side===0?24:GAME_WIDTH-30,COURT_FLOOR_Y-30,6,42);
+                }
+                ctx.globalAlpha=.5+.3*Math.sin(mapAnimTick*1.4); ctx.strokeStyle='#fff1dc'; ctx.shadowColor=accent; ctx.shadowBlur=16;
+                ctx.beginPath(); ctx.ellipse(NET_X,COURT_FLOOR_Y+55,92,34,-mapAnimTick*.05,0,Math.PI*2); ctx.stroke();
+                ctx.beginPath(); ctx.ellipse(NET_X,COURT_FLOOR_Y+55,108,40,mapAnimTick*.04,0,Math.PI*2); ctx.stroke();
+                ctx.restore(); ctx.globalAlpha=1; ctx.shadowBlur=0;
 
             } else if (currentGym === 'chromadunes') {
                 const sky = ctx.createLinearGradient(0, 0, 0, GAME_HEIGHT); sky.addColorStop(0, '#22154b'); sky.addColorStop(0.35, '#873f91'); sky.addColorStop(0.66, '#ef8063'); sky.addColorStop(1, '#ffe2a4'); ctx.fillStyle = sky; ctx.fillRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
@@ -9221,7 +9358,94 @@
                 ctx.fillText('AURORA TOYWORKS  •  POLAR CAPITAL', NET_X, 65);
                 ctx.restore();
 
-            } else if (currentGym === 'santasvault') {
+                // PREMIUM DETAIL PASS: illuminated toy-factory frontage, snow-lit rooftops and animated holiday machinery.
+                ctx.save();
+                // Distant strings of tiny warm windows and roofline beacons.
+                for (let row = 0; row < 3; row++) {
+                    for (let i = 0; i < 38; i++) {
+                        const x = 14 + i * 28;
+                        const y = 92 + row * 31 + Math.sin(i * .7 + t * .35) * 3;
+                        ctx.globalAlpha = .35 + .55 * (.5 + .5 * Math.sin(t * 2.2 + i + row));
+                        ctx.fillStyle = (i + row) % 4 === 0 ? '#fb7185' : '#fef3c7';
+                        ctx.beginPath(); ctx.arc(x, y, 1.5 + ((i + row) % 5 === 0 ? 1 : 0), 0, Math.PI * 2); ctx.fill();
+                    }
+                }
+                ctx.globalAlpha = 1;
+                // Glowing toyworks sign with metallic frame and marquee bulbs.
+                const signX = NET_X - 174, signY = 318;
+                ctx.shadowColor = '#fbbf24'; ctx.shadowBlur = 20;
+                ctx.fillStyle = '#071b31'; ctx.fillRect(signX, signY, 348, 39);
+                ctx.shadowBlur = 0; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3; ctx.strokeRect(signX, signY, 348, 39);
+                ctx.textAlign = 'center'; ctx.font = 'bold 18px Teko, sans-serif'; ctx.fillStyle = '#fff7c2';
+                ctx.shadowColor = '#f59e0b'; ctx.shadowBlur = 12; ctx.fillText('SANTA’S GRAND TOYWORKS', NET_X, signY + 25); ctx.shadowBlur = 0;
+                for (let i = 0; i < 18; i++) {
+                    const x = signX + 10 + i * 19.3;
+                    ctx.fillStyle = ['#ef4444','#facc15','#22c55e','#38bdf8'][i % 4];
+                    ctx.globalAlpha = .55 + .45 * (.5 + .5 * Math.sin(t * 4 + i));
+                    ctx.beginPath(); ctx.arc(x, signY + 4, 2.2, 0, Math.PI * 2); ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+                // A rotating snowflake beacon above the central tower.
+                ctx.translate(NET_X, 94); ctx.rotate(-t * .24);
+                ctx.strokeStyle = 'rgba(224,247,255,.9)'; ctx.lineWidth = 2;
+                for (let arm = 0; arm < 6; arm++) {
+                    ctx.rotate(Math.PI / 3); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 26); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(0, 15); ctx.lineTo(-6, 9); ctx.moveTo(0, 15); ctx.lineTo(6, 9); ctx.stroke();
+                }
+                ctx.restore();
+
+            
+                // GRAND POLAR CAPITAL DETAIL PASS: layered observatory, toyworks machinery and festive street life.
+                ctx.save();
+                // Snowy foreground roofs with tiny dormers, chimneys and animated smoke.
+                for (let i = 0; i < 8; i++) {
+                    const x = 18 + i * 145, y = COURT_FLOOR_Y - 74 - (i % 3) * 18;
+                    ctx.fillStyle = '#09283f'; ctx.fillRect(x, y, 112, 76);
+                    ctx.fillStyle = '#e0f7ff'; ctx.beginPath(); ctx.moveTo(x - 8, y + 3); ctx.lineTo(x + 56, y - 31); ctx.lineTo(x + 120, y + 3); ctx.closePath(); ctx.fill();
+                    ctx.fillStyle = '#b91c1c'; ctx.fillRect(x + 43, y - 24, 25, 24);
+                    ctx.fillStyle = '#fef3c7'; ctx.fillRect(x + 49, y - 17, 13, 12);
+                    ctx.fillStyle = '#fbbf24'; ctx.fillRect(x + 15, y + 18, 15, 22);
+                    ctx.fillStyle = '#fef3c7'; ctx.fillRect(x + 18, y + 21, 9, 16);
+                    for (let w = 0; w < 3; w++) {
+                        const puffY = y - 31 - ((t * 12 + i * 9 + w * 17) % 42);
+                        ctx.globalAlpha = Math.max(0, .22 - w * .045);
+                        ctx.fillStyle = '#e0f2fe'; ctx.beginPath(); ctx.arc(x + 55 + Math.sin(t + i + w) * 5, puffY, 5 + w * 2, 0, Math.PI * 2); ctx.fill();
+                    }
+                    ctx.globalAlpha = 1;
+                }
+                // Suspended toy-factory gantry with moving cargo hooks.
+                ctx.strokeStyle = 'rgba(186,230,253,.72)'; ctx.lineWidth = 5;
+                ctx.beginPath(); ctx.moveTo(105, 172); ctx.lineTo(105, 145); ctx.lineTo(GAME_WIDTH - 105, 145); ctx.lineTo(GAME_WIDTH - 105, 172); ctx.stroke();
+                ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(105, 151); ctx.lineTo(GAME_WIDTH - 105, 151); ctx.stroke();
+                for (let i = 0; i < 5; i++) {
+                    const x = 145 + ((i * 207 + t * 31) % (GAME_WIDTH - 290));
+                    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, 151); ctx.lineTo(x, 180 + (i % 2) * 8); ctx.stroke();
+                    ctx.fillStyle = i % 2 ? '#15803d' : '#b91c1c'; ctx.fillRect(x - 13, 180 + (i % 2) * 8, 26, 20);
+                    ctx.fillStyle = '#fef3c7'; ctx.fillRect(x - 3, 180 + (i % 2) * 8, 6, 20); ctx.fillRect(x - 13, 187 + (i % 2) * 8, 26, 5);
+                }
+                // Warm street lamps, wreaths and tiny star-shaped ornaments.
+                for (const x of [145, 315, GAME_WIDTH - 315, GAME_WIDTH - 145]) {
+                    ctx.fillStyle = '#334155'; ctx.fillRect(x - 3, COURT_FLOOR_Y - 104, 6, 104);
+                    ctx.fillStyle = '#fbbf24'; ctx.shadowColor = '#fde68a'; ctx.shadowBlur = 16;
+                    ctx.beginPath(); ctx.arc(x, COURT_FLOOR_Y - 111, 9, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+                    ctx.strokeStyle = '#16a34a'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(x, COURT_FLOOR_Y - 78, 15, 0, Math.PI * 2); ctx.stroke();
+                    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(x + 10, COURT_FLOOR_Y - 80, 4, 0, Math.PI * 2); ctx.fill();
+                }
+                // Foreground snowbanks and crystalline ice glints.
+                const snowbank = ctx.createLinearGradient(0, COURT_FLOOR_Y - 18, 0, COURT_FLOOR_Y + 10);
+                snowbank.addColorStop(0, 'rgba(240,253,250,.95)'); snowbank.addColorStop(1, 'rgba(125,211,252,.18)');
+                ctx.fillStyle = snowbank; ctx.beginPath(); ctx.moveTo(0, COURT_FLOOR_Y - 8);
+                for (let x = 0; x <= GAME_WIDTH; x += 24) ctx.lineTo(x, COURT_FLOOR_Y - 9 + Math.sin(x * .018 + t * .2) * 5);
+                ctx.lineTo(GAME_WIDTH, COURT_FLOOR_Y + 12); ctx.lineTo(0, COURT_FLOOR_Y + 12); ctx.closePath(); ctx.fill();
+                for (let i = 0; i < 34; i++) {
+                    const x = (i * 97 + 31) % GAME_WIDTH, y = COURT_FLOOR_Y - 3 + Math.sin(t * 2 + i) * 3;
+                    ctx.globalAlpha = .35 + .5 * (.5 + .5 * Math.sin(t * 3 + i)); ctx.fillStyle = '#fff';
+                    ctx.fillRect(x, y, 2 + (i % 3), 2);
+                }
+                ctx.globalAlpha = 1;
+                ctx.restore();
+
+} else if (currentGym === 'santasvault') {
                 // SANTA'S VAULT — a magical, high-security gift repository under the aurora.
                 const t = mapAnimTick;
                 const vaultSky = ctx.createLinearGradient(0, 0, 0, GAME_HEIGHT);
@@ -9368,7 +9592,139 @@
                 ctx.fillText('ENCHANTED GIFT REPOSITORY  //  SECURITY SEAL ACTIVE', NET_X, 65);
                 ctx.restore();
 
-            } else if (currentGym === 'behindrows') {
+                // PREMIUM DETAIL PASS: layered treasure gallery, animated security runes and gift-vault machinery.
+                ctx.save();
+                // Ornate side pillars with carved gold bands and jewel insets.
+                for (const px of [24, 86, GAME_WIDTH - 86, GAME_WIDTH - 24]) {
+                    const py = 214, ph = COURT_FLOOR_Y - py - 8;
+                    ctx.shadowColor = '#fbbf24'; ctx.shadowBlur = 13;
+                    ctx.fillStyle = '#271331'; ctx.fillRect(px - 13, py, 26, ph);
+                    ctx.shadowBlur = 0; ctx.strokeStyle = '#fcd34d'; ctx.lineWidth = 3; ctx.strokeRect(px - 13, py, 26, ph);
+                    for (let band = 0; band < 5; band++) {
+                        ctx.fillStyle = band % 2 ? '#92400e' : '#fbbf24';
+                        ctx.fillRect(px - 13, py + 13 + band * (ph - 24) / 5, 26, 5);
+                    }
+                    ctx.fillStyle = '#67e8f9'; ctx.shadowColor = '#67e8f9'; ctx.shadowBlur = 12;
+                    ctx.beginPath(); ctx.arc(px, py + 34, 5, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+                }
+                // Vault's rotating magical seal projected into the upper gallery.
+                // Keep its transform isolated so the later security beams stay in screen space.
+                ctx.save();
+                ctx.translate(NET_X, 196); ctx.rotate(t * .16);
+                ctx.strokeStyle = 'rgba(253,230,138,.58)'; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.arc(0, 0, 104, 0, Math.PI * 2); ctx.stroke();
+                ctx.setLineDash([5, 8]); ctx.beginPath(); ctx.arc(0, 0, 119, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+                for (let i = 0; i < 12; i++) {
+                    ctx.rotate(Math.PI / 6);
+                    ctx.fillStyle = i % 3 === 0 ? '#c4b5fd' : '#fef3c7';
+                    ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 10;
+                    ctx.beginPath(); ctx.moveTo(0, -111); ctx.lineTo(5, -101); ctx.lineTo(0, -91); ctx.lineTo(-5, -101); ctx.closePath(); ctx.fill();
+                }
+                ctx.restore(); // seal transform
+                // Floating treasure parcels orbit the chamber at different depths.
+                for (let i = 0; i < 9; i++) {
+                    const a = t * (.32 + (i % 3) * .08) + i * Math.PI * 2 / 9;
+                    const x = NET_X + Math.cos(a) * (245 + (i % 3) * 35);
+                    const y = 160 + Math.sin(a * 1.25) * 58 + (i % 2) * 24;
+                    const bob = Math.sin(t * 2 + i) * 4;
+                    ctx.save(); ctx.translate(x, y + bob); ctx.rotate(Math.sin(t + i) * .12);
+                    ctx.shadowColor = '#fbbf24'; ctx.shadowBlur = 13;
+                    ctx.fillStyle = ['#b91c1c','#047857','#6d28d9'][i % 3]; ctx.fillRect(-10, -8, 20, 16);
+                    ctx.shadowBlur = 0; ctx.fillStyle = '#fde68a'; ctx.fillRect(-2, -8, 4, 16); ctx.fillRect(-10, -1, 20, 3);
+                    ctx.strokeStyle = '#fff7ae'; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.ellipse(-3, -10, 5, 3, -.5, 0, Math.PI * 2); ctx.ellipse(3, -10, 5, 3, .5, 0, Math.PI * 2); ctx.stroke();
+                    ctx.restore();
+                }
+                // Slow scanning security beams sweep behind the play space.
+                ctx.globalCompositeOperation = 'screen';
+                for (let i = 0; i < 3; i++) {
+                    const y = 118 + i * 43 + Math.sin(t * .7 + i * 2) * 17;
+                    const beam = ctx.createLinearGradient(0, y, GAME_WIDTH, y);
+                    beam.addColorStop(0, 'rgba(251,191,36,0)');
+                    beam.addColorStop(.5, 'rgba(251,191,36,.11)');
+                    beam.addColorStop(1, 'rgba(251,191,36,0)');
+                    ctx.fillStyle = beam; ctx.fillRect(0, y - 2, GAME_WIDTH, 4);
+                }
+                ctx.restore();
+
+            
+                // GRAND TREASURY DETAIL PASS: layered architecture, relic displays and animated machinery.
+                ctx.save();
+                // Ornate arch ribs around the chamber, with alternating gold and ruby inlays.
+                for (let side = 0; side < 2; side++) {
+                    const x = side ? GAME_WIDTH - 205 : 205;
+                    ctx.strokeStyle = 'rgba(251,191,36,.72)'; ctx.lineWidth = 9;
+                    ctx.beginPath(); ctx.moveTo(x - 68, COURT_FLOOR_Y - 8); ctx.lineTo(x - 68, 205);
+                    ctx.quadraticCurveTo(x, 130, x + 68, 205); ctx.lineTo(x + 68, COURT_FLOOR_Y - 8); ctx.stroke();
+                    ctx.strokeStyle = 'rgba(254,243,199,.68)'; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(x - 54, COURT_FLOOR_Y - 12); ctx.lineTo(x - 54, 211);
+                    ctx.quadraticCurveTo(x, 151, x + 54, 211); ctx.lineTo(x + 54, COURT_FLOOR_Y - 12); ctx.stroke();
+                    for (let j = 0; j < 5; j++) {
+                        ctx.fillStyle = j % 2 ? '#7c3aed' : '#dc2626';
+                        ctx.shadowColor = '#fbbf24'; ctx.shadowBlur = 8;
+                        ctx.beginPath(); ctx.arc(x - 68 + j * 34, COURT_FLOOR_Y - 42 - (j % 2) * 16, 5, 0, Math.PI * 2); ctx.fill();
+                    }
+                    ctx.shadowBlur = 0;
+                }
+                // Glass display cases with collectible toys and miniature winter keepsakes.
+                for (let i = 0; i < 6; i++) {
+                    const x = 112 + i * 172, y = 300 + (i % 2) * 14;
+                    ctx.fillStyle = 'rgba(15,23,42,.72)'; ctx.fillRect(x, y, 74, 88);
+                    ctx.strokeStyle = 'rgba(253,230,138,.8)'; ctx.lineWidth = 2; ctx.strokeRect(x, y, 74, 88);
+                    ctx.fillStyle = 'rgba(186,230,253,.2)'; ctx.fillRect(x + 5, y + 5, 64, 72);
+                    ctx.fillStyle = ['#dc2626','#16a34a','#7c3aed','#0ea5e9'][i % 4];
+                    ctx.fillRect(x + 24, y + 38, 27, 25);
+                    ctx.fillStyle = '#fef3c7'; ctx.fillRect(x + 34, y + 38, 7, 25); ctx.fillRect(x + 24, y + 47, 27, 6);
+                    ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(x + 37, y + 27, 9, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#fef3c7'; ctx.fillRect(x + 7, y + 81, 60, 3);
+                }
+                // Mechanical ceiling chains and animated hanging lanterns.
+                for (let i = 0; i < 7; i++) {
+                    const x = 88 + i * 156, swing = Math.sin(t * 1.4 + i) * 4;
+                    ctx.strokeStyle = 'rgba(226,232,240,.65)'; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + swing, 72); ctx.stroke();
+                    ctx.fillStyle = '#7f1d1d'; ctx.fillRect(x + swing - 10, 70, 20, 25);
+                    ctx.fillStyle = '#fbbf24'; ctx.shadowColor = '#fde68a'; ctx.shadowBlur = 15;
+                    ctx.beginPath(); ctx.arc(x + swing, 82, 5 + Math.sin(t * 3 + i) * 1.2, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+                }
+                // Rotating gearwork on either side of the central vault door.
+                for (const gx of [NET_X - 252, NET_X + 252]) {
+                    ctx.save(); ctx.translate(gx, 250); ctx.rotate(-t * .18);
+                    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(0, 0, 29, 0, Math.PI * 2); ctx.stroke();
+                    for (let k = 0; k < 8; k++) { ctx.rotate(Math.PI / 4); ctx.fillStyle = '#d97706'; ctx.fillRect(-4, -38, 8, 13); }
+                    ctx.fillStyle = '#fef3c7'; ctx.beginPath(); ctx.arc(0, 0, 8, 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
+                }
+                // Animated vault status panels and tiny scrolling indicator lights.
+                for (let side = 0; side < 2; side++) {
+                    const x = side ? GAME_WIDTH - 125 : 125;
+                    ctx.fillStyle = '#111827'; ctx.fillRect(x - 29, 170, 58, 39);
+                    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.strokeRect(x - 29, 170, 58, 39);
+                    for (let k = 0; k < 5; k++) {
+                        ctx.fillStyle = Math.sin(t * 3 + k + side) > 0 ? '#4ade80' : '#78350f';
+                        ctx.fillRect(x - 21 + k * 10, 194, 6, 7);
+                    }
+                    ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 7px monospace'; ctx.textAlign = 'center';
+                    ctx.fillText('SECURE', x, 185);
+                }
+                // Floor medallions and fine inlaid lane markings.
+                ctx.strokeStyle = 'rgba(251,191,36,.38)'; ctx.lineWidth = 2;
+                for (let i = 0; i < 9; i++) {
+                    const x = 80 + i * ((GAME_WIDTH - 160) / 8);
+                    ctx.beginPath(); ctx.moveTo(x, COURT_FLOOR_Y + 8); ctx.lineTo(x, GAME_HEIGHT - 5); ctx.stroke();
+                    ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(x, COURT_FLOOR_Y + 13, 3, 0, Math.PI * 2); ctx.fill();
+                }
+                // Gentle, luminous spotlight cones add depth without obscuring gameplay.
+                ctx.globalCompositeOperation = 'screen';
+                for (let i = 0; i < 5; i++) {
+                    const x = 100 + i * 225, sway = Math.sin(t * .55 + i) * 18;
+                    const cone = ctx.createLinearGradient(x + sway, 80, x, COURT_FLOOR_Y);
+                    cone.addColorStop(0, 'rgba(253,230,138,.08)'); cone.addColorStop(1, 'rgba(253,230,138,0)');
+                    ctx.fillStyle = cone; ctx.beginPath(); ctx.moveTo(x + sway - 24, 80); ctx.lineTo(x + sway + 24, 80); ctx.lineTo(x + 110, COURT_FLOOR_Y); ctx.lineTo(x - 110, COURT_FLOOR_Y); ctx.closePath(); ctx.fill();
+                }
+                ctx.restore();
+
+} else if (currentGym === 'behindrows') {
                 // BEHIND THE ROWS: a cinematic corrupted simulation chamber.
                 const pulse = 0.5 + 0.5 * Math.sin(mapAnimTick * 1.7);
                 const abyss = ctx.createLinearGradient(0, 0, 0, GAME_HEIGHT);
@@ -11055,11 +11411,11 @@
             merryEggRunning = true;
             const overlay = document.createElement('div');
             overlay.id = 'merryEggOverlay';
-            overlay.innerHTML = `<div class="merry-blackout"></div><div class="merry-light-string">✦　●　✦　●　✦　●　✦　●　✦　●　✦</div><div class="merry-tree-wrap"><div class="merry-star">★</div><div class="merry-tree"> <i></i><i></i><i></i><b></b></div><div class="merry-trunk"></div><div class="merry-gifts">🎁　🎁</div><div class="merry-caption">MERRY CHRISTMAS</div></div>`;
+            overlay.innerHTML = `<div class="merry-blackout"></div><div class="merry-aurora"></div><div class="merry-moon"></div><div class="merry-village"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="merry-snowfield">${Array.from({length:34},(_,i)=>`<i style="--flake:${(i*37)%100};--fall:${6+(i%7)}s;--size:${2+(i%4)}px;--delay:-${(i*0.73)%12}s"></i>`).join('')}</div><div class="merry-light-string"><span>✦　●　✦　●　✦　●　✦　●　✦　●　✦　●　✦</span></div><div class="merry-side-glow left"></div><div class="merry-side-glow right"></div><div class="merry-tree-wrap"><div class="merry-tree-halo"></div><div class="merry-tree-rays"></div><div class="merry-star">★</div><div class="merry-tree"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div><div class="merry-garland"></div><div class="merry-trunk"></div><div class="merry-gifts"><span>🎁</span><span>🎀</span><span>🎁</span><span>🧸</span></div><div class="merry-caption">MERRY CHRISTMAS</div><div class="merry-subcaption">MAY YOUR WORLD GLOW WITH WONDER</div></div><div class="merry-bottom-sparkles">✧　✦　✧　✦　✧　✦　✧</div><div class="merry-snow-glitter"></div>`;
             document.body.appendChild(overlay);
             playMerryBells();
             requestAnimationFrame(() => overlay.classList.add('merry-on'));
-            setTimeout(() => { overlay.classList.add('merry-out'); setTimeout(() => { overlay.remove(); merryEggRunning = false; }, 850); }, 5200);
+            setTimeout(() => { overlay.classList.add('merry-out'); setTimeout(() => { overlay.remove(); merryEggRunning = false; }, 850); }, 6900);
         }
         function showMerryUnavailable() {
             const toast = document.createElement('div');
